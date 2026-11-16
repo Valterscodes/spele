@@ -85,10 +85,36 @@ img { max-width: 100%; height: auto; }
   <p id="Nopelnīts">Nopelnīts: 0</p>
   <p id="Nauda">Nauda: 0</p>
   <p>Džeks.</p>
+  
+</div>
+<h1>Spēlētāja punktu aprēķins</h1>
+<p id="noteikumi">Katra zvaigzne vērtā 10 punkti. Spelētājs šāk ar 5 punktiem.</p>
+<div class="panelis">
+  <label for="vards">Spēlētāja vārds</label>
+  <input id="vards" value="Džeks">
+
+  <label for="skaits">Savākto zvaigžņu skaits</label>
+  <input id="skaits" type="number" min="0" value="2">
+
+  <button onclick="paradit()">Aprēķināt punktus</button>
+  <p id="atbilde">Nospied pogu, lai redzētu rezultātu.</p>
   <button onclick="paraditSakumu()">Atpakaļ</button>
 </div>
+
 </section>
 <script>
+// Funkcija izpildās katru reizi, kad spēlētājs nospiež pogu.
+function paradit() {
+  // === GATAVĀ DAĻA — nolasa abus ievades laukus (nemaini) ===
+  const vards = document.getElementById("vards").value;
+  const skaits = Number(document.getElementById("skaits").value);
+
+  // === 2. un 3. UZDEVUMS — MAINI ŠEIT: punktu aprēķina formula ===
+  const punkti = skaits * 10 + 5;
+
+  // === GATAVĀ DAĻA — parāda aprēķināto atbildi lapā ===
+  document.getElementById("atbilde").textContent = vards + ": " + punkti + " punkti";
+}
 // Gatavā palīdzība pogām. Šodien maini lapas tekstu un izvietojumu.
 function paraditSpeli() {
   document.getElementById("sakums").hidden = true;
