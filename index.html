@@ -82,8 +82,8 @@ img { max-width: 100%; height: auto; }
  <h1 id="nosaukums">Blackjack</h1>
 <p id="apraksts">Sakauj dīleri.</p>
 <div class="panelis">
-  <p id="Nopelnīts">Nopelnīts: 0</p>
-  <p id="Nauda">Nauda: 0</p>
+  <p id="Nopelnīts">Nopelnīts: 500</p>
+  <p id="Nauda">Nauda: 250</p>
   <p>Džeks.</p>
   
 </div>
@@ -98,11 +98,36 @@ img { max-width: 100%; height: auto; }
 
   <button onclick="paradit()">Aprēķināt punktus</button>
   <p id="atbilde">Nospied pogu, lai redzētu rezultātu.</p>
+  
+</div>
+<h1>Pārbaudi punktus</h1>
+<!-- 3. UZDEVUMS: šeit zem virsraksta pievieno <p id="noteikumi"> rindkopu ar uzvaras mērķi -->
+<div class="panelis">
+  <label for="punktuSkaits">Punkti</label>
+  <input id="punktuSkaits" type="number" value="0">
+  <button onclick="parbaudit()">Pārbaudīt</button>
+  <p id="punktuAtbilde">Ievadi punktus un nospied pogu.</p>
   <button onclick="paraditSakumu()">Atpakaļ</button>
 </div>
-
-</section>
 <script>
+function parbaudit() {
+  const punkti = Number(document.getElementById("punktuSkaits").value);
+  let zina = "";
+
+  if (punkti < 0) {
+    zina = "Kļūda! Punktu skaits nevar būt negatīvs.";
+  } else if (punkti >= 10) {
+    zina = "Uzvara!";
+  } else {
+    zina = "Turpini spēli!";
+  }
+
+  document.getElementById("punktuAtbilde").textContent = zina;
+}
+
+  // === GATAVĀ DAĻA — parāda izvēlēto ziņu lapā (nemaini) ===
+  document.getElementById("atbilde").textContent = zina;
+
 // Funkcija izpildās katru reizi, kad spēlētājs nospiež pogu.
 function paradit() {
   // === GATAVĀ DAĻA — nolasa abus ievades laukus (nemaini) ===
@@ -148,6 +173,7 @@ document.getElementById("apraksts").textContent = apraksts;
 document.getElementById("Nopelnīts").textContent = "Nopelnīts: " + Nopelnīts;
 document.getElementById("Nauda").textContent = "Nauda: " + Nauda;
 </script>
+</section>
   <p>Spēle datorikas stundai.</p>
 </footer>
 </body>
