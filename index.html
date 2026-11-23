@@ -109,6 +109,39 @@ img { max-width: 100%; height: auto; }
   <p id="punktuAtbilde">Ievadi punktus un nospied pogu.</p>
   <button onclick="paraditSakumu()">Atpakaļ</button>
 </div>
+<h1>Spēlētāja soma</h1>
+<div class="panelis blackjack-bag">
+  <p id="soma"></p>
+  <p id="pirmais"></p>
+  <p id="somasSkaits"></p>
+  <button onclick="pievienot()">Paņemt žetonu</button>
+  <button onclick="pievienotKaulinu()">Paņemt kauliņu</button>
+</div>
+
+<script>
+const manta = ["kāršu kava", "dūzis", "žetoni", "kauliņi"];
+
+function paraditSomu() {
+  document.getElementById("soma").textContent =
+    "Somā ir: " + manta.join(", ");
+  document.getElementById("pirmais").textContent =
+    "Pirmais priekšmets: " + manta[0];
+  document.getElementById("somasSkaits").textContent =
+    "Priekšmetu skaits: " + manta.length;
+}
+
+function pievienot() {
+  manta.push("žetons");
+  paraditSomu();
+}
+
+function pievienotKaulinu() {
+  manta.push("kauliņi");
+  paraditSomu();
+}
+
+paraditSomu();
+</script>
 <script>
 function parbaudit() {
   const punkti = Number(document.getElementById("punktuSkaits").value);
@@ -116,7 +149,7 @@ function parbaudit() {
 
   if (punkti < 0) {
     zina = "Kļūda! Punktu skaits nevar būt negatīvs.";
-  } else if (punkti >= 10) {
+  } else if (punkti >= 21) {
     zina = "Uzvara!";
   } else {
     zina = "Turpini spēli!";
