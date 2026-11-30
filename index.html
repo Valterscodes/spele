@@ -17,6 +17,7 @@ h1 { color: #202020fb; }
 button { background-color: #245b91; color: #ffffff; border: 0; }
 button, input { font: inherit; padding: 10px; margin: 4px; }
 button { cursor: pointer; }
+#atbilde { font-size: 18px; font-weight: bold; }
 img { max-width: 100%; height: auto; }
 [hidden] { display: none !important; }
 .laukums { max-width: 100%;
@@ -117,6 +118,39 @@ img { max-width: 100%; height: auto; }
   <button onclick="pievienot()">Paņemt žetonu</button>
   <button onclick="pievienotKaulinu()">Paņemt kauliņu</button>
 </div>
+
+<h1>Kazino gājiens</h1>
+<p id="noteikumi">Izvēlies vietu, kur meklēt dārgumus.</p>
+<div class="panelis">
+  <p id="vietu-skaits"></p>
+  <div id="pogas"></div>
+  <p id="atbilde">Izvēlies vietu, nospiežot kādu no pogām.</p>
+  <p id="gajieni">Gājieni: 0</p>
+  <button class="secondary" onclick="location.reload()">Sākt no jauna</button>
+</div>
+<script>
+// === 2. UZDEVUMS — MAINI ŠEIT: ieraksti 5 savas spēles vietas ===
+const vietas = ["Vestibils", "Atpūtas zona", "Žetonu galds"];
+let gajieni = 0;
+document.getElementById("vietu-skaits").textContent = "Pieejamās vietas: " + vietas.length;
+
+// === 2. UZDEVUMS — PAPILDINI ŠEIT: parādi pieejamo vietu skaitu ar vietas.length ===
+
+// === GATAVĀ DAĻA — cikls izveido vienu pogu katrai masīva vietai ===
+for (let i = 0; i < vietas.length; i = i + 1) {
+  const poga = document.createElement("button");
+  poga.textContent = vietas[i];
+  poga.onclick = function () { izveleties(vietas[i]); };
+  document.getElementById("pogas").append(poga);
+}
+
+// === 3. UZDEVUMS — PAPILDINI ŠEIT: pielāgo gājiena ziņu savai spēlei ===
+function izveleties(vieta) {
+  gajieni = gajieni + 1;
+  document.getElementById("atbilde").textContent = "Tu pārmeklēji: " + vieta + "turpini meklējumus!";
+  document.getElementById("gajieni").textContent = "Gājieni: " + gajieni;
+}
+</script>
 
 <script>
 const manta = ["kāršu kava", "dūzis", "žetoni", "kauliņi"];
