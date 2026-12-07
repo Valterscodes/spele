@@ -1,4 +1,3 @@
-<html>
 <!DOCTYPE html>
 <html lang="lv">
 <head>
@@ -36,12 +35,12 @@ img { max-width: 100%; height: auto; }
 </style>
 </head>
 
+<body>
 <h1>Blackjack</h1>
 <h2>Kam spēle domāta?</h2>
 <p>Spēle ir domāta cilvēkiem kuriem patīk Blackjacks.</p>
 <h2>Mērķis</h2>
 <p>Sakauj dīleri.</p>
-<body>
 <h2>Blackjack</h2>
   <section id="Noteikumi" class="Noteikumi">
   <h2>Noteikumi</h2>
@@ -58,21 +57,18 @@ img { max-width: 100%; height: auto; }
 </section>
 <section id="laukums" hidden>
   <h2>Spēles ekrāns</h2>
-  <body>
 <h1>Spēles laukums</h1>
 <div class="laukums">
   <p>Saņem kārtis.</p>
 </div>
 <button>Sākt</button>
 <button onclick="paraditNoteikumi()">Noteikumi</button>
-<body>
 <h1>Mana spēles varonis</h1>
 <p>Attēlu pievienosi šajā nodarbībā.</p>
 <img src="Atteli/džeks.png" alt="Azartspēlmanis džeks" width="128">
 <p>Džeks saņem kārtis un meiģina apspēlēt dīleri.</p>
 <p id="punkti">Pārbaudes klikšķi: 0</p>
   <button onclick="pieskaitit()">Dīllot</button>
-</body>
 <h1>Spēles skaņa</h1>
 <p>Nospied atskaņošanas pogu.</p>
 <audio controls src="Skanas/oxidvideos-shuffling-deck-of-cards-522518.mp3"></audio>
@@ -120,21 +116,31 @@ img { max-width: 100%; height: auto; }
 </div>
 
 <h1>Kazino gājiens</h1>
-<p id="noteikumi">Izvēlies vietu, kur meklēt dārgumus.</p>
+<p>Izvēlies vietu, kur meklēt dārgumus.</p>
 <div class="panelis">
   <p id="vietu-skaits"></p>
-  <div id="pogas"></div>
-  <p id="atbilde">Izvēlies vietu, nospiežot kādu no pogām.</p>
-  <p id="gajieni">Gājieni: 0</p>
+ <div id="pogas"></div>
+
+  <p id="kazinoAtbilde">Izvēlies pirmo vietu, kur meklēt.</p>
+  <p id="gajieni">Gājieni: 0 / 3 (atlikuši: 3)</p>
+  <p id="kazinoPunkti">Punkti: 0</p>
+  <p id="marsruts">Pārbaudītās vietas: vēl nav</p>
   <button class="secondary" onclick="location.reload()">Sākt no jauna</button>
 </div>
 <script>
-// === 2. UZDEVUMS — MAINI ŠEIT: ieraksti 5 savas spēles vietas ===
-const vietas = ["Vestibils", "Atpūtas zona", "Žetonu galds"];
-let gajieni = 0;
-document.getElementById("vietu-skaits").textContent = "Pieejamās vietas: " + vietas.length;
+// === 1. UZDEVUMS — MAINI ŠEIT: 5 savas vietas, mērķa vieta un gājienu limits ===
+const vietas = ["Vestibils", "Atpūtas zona", "Žetonu galds", "Kazino zāle", "Restorāns"];
+const dargumuVieta = "Žetonu galds";
+const gajienuLimits = 4;
 
-// === 2. UZDEVUMS — PAPILDINI ŠEIT: parādi pieejamo vietu skaitu ar vietas.length ===
+// === SPĒLES STĀVOKĻA ATMIŅA ===
+const apmekletas = [];
+let gajieni = 0;
+let punkti = 0;
+let beigas = false;
+
+// Pielāgo sākuma uzrakstu izvēlētajam gājienu limitam.
+document.getElementById("gajieni").textContent = "Gājieni: 0 / " + gajienuLimits + " (atlikuši: " + gajienuLimits + ")";
 
 // === GATAVĀ DAĻA — cikls izveido vienu pogu katrai masīva vietai ===
 for (let i = 0; i < vietas.length; i = i + 1) {
@@ -144,14 +150,40 @@ for (let i = 0; i < vietas.length; i = i + 1) {
   document.getElementById("pogas").append(poga);
 }
 
-// === 3. UZDEVUMS — PAPILDINI ŠEIT: pielāgo gājiena ziņu savai spēlei ===
 function izveleties(vieta) {
-  gajieni = gajieni + 1;
-  document.getElementById("atbilde").textContent = "Tu pārmeklēji: " + vieta + "turpini meklējumus!";
-  document.getElementById("gajieni").textContent = "Gājieni: " + gajieni;
-}
-</script>
+  // Ja spēle jau ir beigusies, tālākus klikšķus vairs nepieņem.
+  if (beigas) {
+    return;
+  }
 
+  const speletajs = document.getElementById("vards").value;
+  gajieni = gajieni + 1;
+  const atlikusie = gajienuLimits - gajieni;
+
+  apmekletas.push(vieta);
+
+  let zina = speletajs + " ir atrdais Zelta Žetonu vietā: " + dargumuVieta + ".";
+
+  // === 2. UZDEVUMS — MAINI ŠEIT: punktu formula un trīs iznākumu paziņojumi ===
+  if (vieta === dargumuVieta) {
+    punkti = atlikusie * 10 + 15;
+    zina = "Uzvara! " + speletajs + " atrada dārgumus vietā: " + vieta + "!";
+    beigas = true;
+  } else if (gajieni >= gajienuLimits) {
+    punkti = 0;
+    zina = "Spēle galā, " + speletajs + "! Zelta Žetonu nav atradis.";
+    beigas = true;
+  } else {
+    zina = "Šeit Žetons nav (" + vieta + "). Atlikuši gājieni: " + atlikusie;
+  }
+
+  document.getElementById("kazinoAtbilde").textContent = zina;
+  document.getElementById("gajieni").textContent = "Gājieni: " + gajieni + " / " + gajienuLimits + " (atlikuši: " + atlikusie + ")";
+  document.getElementById("kazinoPunkti").textContent = "Punkti: " + punkti;
+  document.getElementById("marsruts").textContent = "Pārbaudītās vietas: " + apmekletas.join(" → ");
+}
+
+</script>
 <script>
 const manta = ["kāršu kava", "dūzis", "žetoni", "kauliņi"];
 
@@ -192,9 +224,6 @@ function parbaudit() {
   document.getElementById("punktuAtbilde").textContent = zina;
 }
 
-  // === GATAVĀ DAĻA — parāda izvēlēto ziņu lapā (nemaini) ===
-  document.getElementById("atbilde").textContent = zina;
-
 // Funkcija izpildās katru reizi, kad spēlētājs nospiež pogu.
 function paradit() {
   // === GATAVĀ DAĻA — nolasa abus ievades laukus (nemaini) ===
@@ -220,10 +249,10 @@ function paraditNoteikumi() {
   document.getElementById("Noteikumi").hidden = false;
   document.getElementById("laukums").hidden = true;
 }
-let punkti = 0;
+let nauda = 0;
 function pieskaitit() {
-  punkti = punkti + 1;
-  document.getElementById("punkti").textContent = "Nauda: " + punkti;
+  nauda = nauda + 1;
+  document.getElementById("punkti").textContent = "Nauda: " + nauda;
 }
 const nosaukums = "Blackjack";
 const apraksts = "Apspēlē dīleri un nopelni naudu.";
@@ -242,6 +271,5 @@ document.getElementById("Nauda").textContent = "Nauda: " + Nauda;
 </script>
 </section>
   <p>Spēle datorikas stundai.</p>
-</footer>
 </body>
 </html>
